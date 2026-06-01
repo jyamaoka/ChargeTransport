@@ -1,33 +1,55 @@
-/tracking/verbose 0
-#/gun/number 100
-/g4cmp/voltage 0.01 volt
 
-/g4cmp/producePhonons 0.
+# g4cmp parameters
+/control/execute g4cmp_param.mac
+
+# application parameters
+/chargeTransport/run/setFilename vis_ehpairs
+/chargeTransport/detector/setSizeXYZ 1 1 1 cm
+
+# Set process weights
+/g4cmp/produceCharges 0.001	    # Scale down charge carriers
+/g4cmp/producePhonons 0.000		# Turn off phonons
 /g4cmp/sampleLuke 0.
-#/g4cmp/hTrappingMFP 1 um
-#/g4cmp/eTrappingMFP 200 um
 
-
+# use muon to insure interactions
 /gun/particle mu-
 /gun/energy 4 GeV
-/gun/direction 0 0 1
-/gun/position 0 0 -10 cm
+
+# shoot down along z-axis
+/gun/direction 0 0 -1
+/gun/position 0 0 1 cm
 
 /run/initialize
+
+# set up visualization
 /vis/open OGL
-/vis/viewer/set/upVector 1 0 0
-/vis/viewer/set/viewpointVector 1 0 1
-/vis/viewer/zoomTo 2
+
+# Disable auto refresh and quieten vis messages whilst scene and
+# trajectories are established:
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+
+# Draw geometry:
 /vis/drawVolume
+
+# Specify view angle:
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/set/viewpointThetaPhi 120 150
+
+# To superimpose all of the events from a given run:
 /vis/scene/add/trajectories
-# /vis/scene/add/hits
+/vis/scene/endOfEventAction accumulate
 
+# Decorations
+/vis/scene/add/axes 0.6 0.6 0 0.5 cm
 
+# To get nice view
+# Make the "World" box invisible
+/vis/geometry/set/visibility World 0 false
+/vis/viewer/set/hiddenMarker true
 
 /run/beamOn 1
 
-#/run/beamOn 1
-/vis/ogl/set/printFilename g4cmpCharge
-/vis/ogl/set/printMode pixmap
-/vis/ogl/printEPS
-/vis/viewer/clear
+# Re-establish auto refreshing and verbosity:
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings

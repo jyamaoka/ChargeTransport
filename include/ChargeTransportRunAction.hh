@@ -5,6 +5,7 @@
 #include "G4String.hh"
 
 class G4Run;
+class ChargeTransportRunMessenger;
 
 class ChargeTransportRunAction : public G4UserRunAction {
 public:
@@ -18,6 +19,7 @@ public:
 
 private:
   G4String fFileName;
+  ChargeTransportRunMessenger* fMessenger;
 };
 
 #endif

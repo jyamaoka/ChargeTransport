@@ -2,7 +2,7 @@
 #include "ChargeTransportDetectorConstruction.hh"
 
 #include "G4UIdirectory.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWith3VectorAndUnit.hh"
 
 ChargeTransportDetectorMessenger::ChargeTransportDetectorMessenger(ChargeTransportDetectorConstruction* det)
   : fDetector(det)
@@ -10,45 +10,26 @@ ChargeTransportDetectorMessenger::ChargeTransportDetectorMessenger(ChargeTranspo
   fDetDir = new G4UIdirectory("/chargeTransport/detector/");
   fDetDir->SetGuidance("Si detector geometry commands");
 
-  fSizeXCmd = new G4UIcmdWithADoubleAndUnit("/chargeTransport/detector/setSizeX", this);
-  fSizeXCmd->SetGuidance("Set the full X dimension of the Si detector");
-  fSizeXCmd->SetParameterName("SizeX", false);
-  fSizeXCmd->SetRange("SizeX>0");
-  fSizeXCmd->SetUnitCategory("Length");
-  fSizeXCmd->SetDefaultUnit("cm");
-  fSizeXCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
-
-  fSizeYCmd = new G4UIcmdWithADoubleAndUnit("/chargeTransport/detector/setSizeY", this);
-  fSizeYCmd->SetGuidance("Set the full Y dimension of the Si detector");
-  fSizeYCmd->SetParameterName("SizeY", false);
-  fSizeYCmd->SetRange("SizeY>0");
-  fSizeYCmd->SetUnitCategory("Length");
-  fSizeYCmd->SetDefaultUnit("cm");
-  fSizeYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
-
-  fSizeZCmd = new G4UIcmdWithADoubleAndUnit("/chargeTransport/detector/setSizeZ", this);
-  fSizeZCmd->SetGuidance("Set the full Z dimension of the Si detector");
-  fSizeZCmd->SetParameterName("SizeZ", false);
-  fSizeZCmd->SetRange("SizeZ>0");
-  fSizeZCmd->SetUnitCategory("Length");
-  fSizeZCmd->SetDefaultUnit("cm");
-  fSizeZCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  fSizeXYZCmd = new G4UIcmdWith3VectorAndUnit("/chargeTransport/detector/setSizeXYZ", this);
+  fSizeXYZCmd->SetGuidance("Set the full X Y Z dimensions of the Si detector");
+  fSizeXYZCmd->SetParameterName("SizeX", "SizeY", "SizeZ", false);
+  fSizeXYZCmd->SetUnitCategory("Length");
+  fSizeXYZCmd->SetDefaultUnit("cm");
+  fSizeXYZCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 ChargeTransportDetectorMessenger::~ChargeTransportDetectorMessenger()
 {
-  delete fSizeXCmd;
-  delete fSizeYCmd;
-  delete fSizeZCmd;
+  delete fSizeXYZCmd;
   delete fDetDir;
 }
 
 void ChargeTransportDetectorMessenger::SetNewValue(G4UIcommand* cmd, G4String val)
 {
-  if (cmd == fSizeXCmd)
-    fDetector->SetDetectorSizeX(fSizeXCmd->GetNewDoubleValue(val));
-  else if (cmd == fSizeYCmd)
-    fDetector->SetDetectorSizeY(fSizeYCmd->GetNewDoubleValue(val));
-  else if (cmd == fSizeZCmd)
-    fDetector->SetDetectorSizeZ(fSizeZCmd->GetNewDoubleValue(val));
+  if (cmd == fSizeXYZCmd) {
+    G4ThreeVector size = fSizeXYZCmd->GetNew3VectorValue(val);
+    fDetector->SetDetectorSizeX(size.x());
+    fDetector->SetDetectorSizeY(size.y());
+    fDetector->SetDetectorSizeZ(size.z());
+  }
 }

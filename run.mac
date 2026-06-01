@@ -13,11 +13,28 @@
 # G4CMP's secondary production still captures the deposited energy correctly.
 
 # Raise EM secondary production cut to reduce shower multiplicity
-/run/setCut 0.1 mm
+#/run/setCut 0.1 mm
+
+# From Eric's Paper
+/g4cmp/hTrappingMFP 930 um
+/g4cmp/eTrappingMFP 600 um
 
 # Only produce charge carriers (no phonons for speed)
-/g4cmp/produceCharges 0.1
+/g4cmp/produceCharges 0.001 # 1%
+
 /g4cmp/producePhonons 0.0
+/g4cmp/sampleLuke 0.
+
+# Particle Gun
+/gun/particle gamma
+/gun/energy 660 keV
+
+/gun/position 0 0 -2 cm		# shoot up
+/gun/direction 0 0 1
+
+# application parameters
+/chargeTransport/run/setFilename gamma_si_ehpairs_1k_test
+/chargeTransport/detector/setSizeXYZ 1 1 1 cm
 
 # Initialize
 /run/initialize
@@ -28,8 +45,5 @@
 /event/verbose 0
 /tracking/verbose 0
 
-# Number of threads (uses all hardware threads by default in MT build;
-# set explicitly if desired, e.g. /run/numberOfThreads 4)
-
 # Shoot 10000 gammas
-/run/beamOn 10000
+/run/beamOn 1000

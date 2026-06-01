@@ -5,7 +5,7 @@
 
 class ChargeTransportDetectorConstruction;
 class G4UIdirectory;
-class G4UIcmdWithADoubleAndUnit;
+class G4UIcmdWith3VectorAndUnit;
 
 class ChargeTransportDetectorMessenger : public G4UImessenger {
 public:
@@ -17,9 +17,7 @@ public:
 private:
   ChargeTransportDetectorConstruction* fDetector;
   G4UIdirectory*               fDetDir;
-  G4UIcmdWithADoubleAndUnit*   fSizeXCmd;
-  G4UIcmdWithADoubleAndUnit*   fSizeYCmd;
-  G4UIcmdWithADoubleAndUnit*   fSizeZCmd;
+  G4UIcmdWith3VectorAndUnit*   fSizeXYZCmd;
 };
 
 #endif

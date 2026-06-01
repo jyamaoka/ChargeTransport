@@ -47,6 +47,7 @@ set(SOURCES
     src/ChargeTransportPhysicsList.cc
     src/ChargeTransportPrimaryGeneratorAction.cc
     src/ChargeTransportRunAction.cc
+    src/ChargeTransportRunMessenger.cc
     src/ChargeTransportSensitiveDetector.cc
 )
 
@@ -65,6 +66,7 @@ target_link_libraries(charge_transport chargeTransportLib)
 # Copy macros to build directory
 #
 configure_file(run.mac ${CMAKE_CURRENT_BINARY_DIR}/run.mac COPYONLY)
+configure_file(vis.mac ${CMAKE_CURRENT_BINARY_DIR}/vis.mac COPYONLY)
 
 install(TARGETS chargeTransportLib DESTINATION lib)
 install(TARGETS charge_transport  DESTINATION bin)

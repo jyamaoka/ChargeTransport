@@ -1,0 +1,3 @@
+# set trapping based on E. Yelton paper
+/g4cmp/hTrappingMFP 930 um
+/g4cmp/eTrappingMFP 600 um

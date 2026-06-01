@@ -1,4 +1,5 @@
 #include "ChargeTransportRunAction.hh"
+#include "ChargeTransportRunMessenger.hh"
 #include "ChargeTransportAnalysis.hh"
 
 #include "G4Run.hh"
@@ -6,8 +7,9 @@
 #include "G4SystemOfUnits.hh"
 
 ChargeTransportRunAction::ChargeTransportRunAction()
-  : fFileName("gamma_si_ehpairs")
+  : fFileName("gamma_si_ehpairs"), fMessenger(nullptr)
 {
+  fMessenger = new ChargeTransportRunMessenger(this);
   // G4AnalysisManager is a singleton; constructor runs on every thread and on
   // the master.  Ntuple schema must be defined here so all threads share it.
   auto* am = G4AnalysisManager::Instance();
@@ -36,6 +38,7 @@ ChargeTransportRunAction::ChargeTransportRunAction()
 
 ChargeTransportRunAction::~ChargeTransportRunAction()
 {
+  delete fMessenger;
   delete G4AnalysisManager::Instance();
 }
 

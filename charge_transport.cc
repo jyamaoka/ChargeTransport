@@ -55,7 +55,7 @@ int main(int argc, char** argv)
 
   if (argc == 1) {
     G4UIExecutive* ui = new G4UIExecutive(argc, argv);
-    //UI->ApplyCommand("/control/execute init_vis.mac");
+    UI->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();
     delete ui;
   } else {
