@@ -6,6 +6,9 @@
 /chargeTransport/run/setFilename vis_ehpairs
 /chargeTransport/detector/setSizeXYZ 1 1 1 cm
 
+# if you want a e-field default is 0.0 volt
+#/chargeTransport/detector/setVoltage 10 volt 
+
 # Set process weights
 /g4cmp/produceCharges 0.001	    # Scale down charge carriers
 /g4cmp/producePhonons 0.000		# Turn off phonons
