@@ -16,8 +16,8 @@ public:
 
 private:
   ChargeTransportDetectorConstruction* fDetector;
-  G4UIdirectory*               fDetDir;
-  G4UIcmdWith3VectorAndUnit*   fSizeXYZCmd;
+  G4UIdirectory* fDetDir;
+  G4UIcmdWith3VectorAndUnit* fSizeXYZCmd;
 };
 
 #endif

@@ -2,6 +2,7 @@
 #define ChargeTransportSensitiveDetector_hh 1
 
 #include "G4CMPElectrodeSensitivity.hh"
+
 #include "G4String.hh"
 
 class ChargeTransportSensitiveDetector : public G4CMPElectrodeSensitivity {

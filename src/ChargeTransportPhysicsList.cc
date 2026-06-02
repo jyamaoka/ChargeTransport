@@ -1,14 +1,15 @@
 #include "ChargeTransportPhysicsList.hh"
+
 #include "G4CMPPhysics.hh"
+
 #include "G4DecayPhysics.hh"
-#include "G4EmStandardPhysics.hh"
 #include "G4EmExtraPhysics.hh"
-#include "G4SystemOfUnits.hh"
+#include "G4EmStandardPhysics.hh"
 #include "G4PhysicalConstants.hh"
+#include "G4SystemOfUnits.hh"
 
 ChargeTransportPhysicsList::ChargeTransportPhysicsList(G4int ver)
-  : G4VModularPhysicsList()
-{
+    : G4VModularPhysicsList() {
   SetVerboseLevel(ver);
 
   // Minimum production threshold — let G4CMP generate very-low-energy carriers
@@ -25,7 +26,4 @@ ChargeTransportPhysicsList::ChargeTransportPhysicsList(G4int ver)
 
 ChargeTransportPhysicsList::~ChargeTransportPhysicsList() {}
 
-void ChargeTransportPhysicsList::SetCuts()
-{
-  SetCutsWithDefault();
-}
+void ChargeTransportPhysicsList::SetCuts() { SetCutsWithDefault(); }

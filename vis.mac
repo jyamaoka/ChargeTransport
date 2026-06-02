@@ -11,15 +11,20 @@
 /g4cmp/producePhonons 0.000		# Turn off phonons
 /g4cmp/sampleLuke 0.
 
+/run/numberOfThreads 1
+/run/initialize
+
 # use muon to insure interactions
-/gun/particle mu-
-/gun/energy 4 GeV
+#/gun/particle mu-
+#/gun/energy 4 GeV
+
+# use gammas
+/gun/particle gamma
+/gun/energy 660 keV
 
 # shoot down along z-axis
 /gun/direction 0 0 -1
 /gun/position 0 0 1 cm
-
-/run/initialize
 
 # set up visualization
 /vis/open OGL
@@ -48,8 +53,8 @@
 /vis/geometry/set/visibility World 0 false
 /vis/viewer/set/hiddenMarker true
 
-/run/beamOn 1
+/run/beamOn 20 # run 20 events
 
 # Re-establish auto refreshing and verbosity:
 /vis/viewer/set/autoRefresh true
-/vis/verbose warnings
+/vis/verbose warnings 

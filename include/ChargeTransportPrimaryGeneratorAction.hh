@@ -6,13 +6,15 @@
 class G4ParticleGun;
 class G4Event;
 
-class ChargeTransportPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction {
+class ChargeTransportPrimaryGeneratorAction
+    : public G4VUserPrimaryGeneratorAction {
 public:
   ChargeTransportPrimaryGeneratorAction();
   virtual ~ChargeTransportPrimaryGeneratorAction();
   virtual void GeneratePrimaries(G4Event* event);
-// method to access particle gun
+  // method to access particle gun
   const G4ParticleGun* GetParticleGun() const { return fParticleGun; }
+
 private:
   G4ParticleGun* fParticleGun;
 };
