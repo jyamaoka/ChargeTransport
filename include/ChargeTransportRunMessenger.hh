@@ -16,8 +16,8 @@ public:
 
 private:
   ChargeTransportRunAction* fRunAction;
-  G4UIdirectory*        fRunDir;
-  G4UIcmdWithAString*   fFileNameCmd;
+  G4UIdirectory* fRunDir;
+  G4UIcmdWithAString* fFileNameCmd;
 };
 
 #endif
