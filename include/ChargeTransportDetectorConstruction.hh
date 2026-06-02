@@ -23,10 +23,12 @@ public:
   void SetDetectorSizeX(G4double val);
   void SetDetectorSizeY(G4double val);
   void SetDetectorSizeZ(G4double val);
+  void SetFieldVoltage(G4double val);
 
   G4double GetDetectorSizeX() const { return fDetSizeX; }
   G4double GetDetectorSizeY() const { return fDetSizeY; }
   G4double GetDetectorSizeZ() const { return fDetSizeZ; }
+  G4double GetFieldVoltage() const { return fFieldVoltage; }
 
 private:
   void DefineMaterials();
@@ -46,11 +48,10 @@ private:
   G4double fDetSizeX;
   G4double fDetSizeY;
   G4double fDetSizeZ;
+  G4double fFieldVoltage;  // bias voltage in Geant4 internal units
 
   // Per-thread field manager (G4CMPFieldManager has mutable per-track state)
   static G4ThreadLocal G4CMPFieldManager* fFieldMgr;
-
-  static constexpr double kFieldVolts = 0.;  // bias voltage [V]
 };
 
 #endif

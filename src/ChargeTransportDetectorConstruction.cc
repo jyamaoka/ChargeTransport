@@ -39,7 +39,8 @@ ChargeTransportDetectorConstruction::ChargeTransportDetectorConstruction()
       fConstructed(false),
       fDetSizeX(1.0 * cm),
       fDetSizeY(1.0 * cm),
-      fDetSizeZ(1.0 * cm) {
+      fDetSizeZ(1.0 * cm),
+      fFieldVoltage(0.) {
   fMessenger = new ChargeTransportDetectorMessenger(this);
 }
 
@@ -76,7 +77,7 @@ void ChargeTransportDetectorConstruction::ConstructSDandField() {
   // Field manager: per-thread because G4CMPFieldManager stores mutable
   // per-track state (equation of motion, stepper, chord finder) that is not
   // thread-safe
-  const G4double fieldMag = kFieldVolts * volt / fDetSizeZ;
+  const G4double fieldMag = fFieldVoltage / fDetSizeZ;
   auto* emField =
       new G4UniformElectricField(fieldMag * G4ThreeVector(0., 0., 1.));
   fFieldMgr = new G4CMPFieldManager(emField);
@@ -143,6 +144,11 @@ void ChargeTransportDetectorConstruction::AttachLattice(G4VPhysicalVolume* pv) {
   // Standard silicon (100) orientation with 45-degree rotation (flats at [110])
   phys->SetMillerOrientation(1, 0, 0, 45. * deg);
   fLatManager->RegisterLattice(pv, phys);
+}
+
+void ChargeTransportDetectorConstruction::SetFieldVoltage(G4double val) {
+  fFieldVoltage = val;
+  G4RunManager::GetRunManager()->ReinitializeGeometry();
 }
 
 void ChargeTransportDetectorConstruction::SetDetectorSizeX(G4double val) {

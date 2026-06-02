@@ -1,6 +1,7 @@
 #include "ChargeTransportDetectorMessenger.hh"
 
 #include "G4UIcmdWith3VectorAndUnit.hh"
+#include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIdirectory.hh"
 
 #include "ChargeTransportDetectorConstruction.hh"
@@ -18,10 +19,21 @@ ChargeTransportDetectorMessenger::ChargeTransportDetectorMessenger(
   fSizeXYZCmd->SetUnitCategory("Length");
   fSizeXYZCmd->SetDefaultUnit("cm");
   fSizeXYZCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+  fVoltageCmd = new G4UIcmdWithADoubleAndUnit(
+      "/chargeTransport/detector/setVoltage", this);
+  fVoltageCmd->SetGuidance(
+      "Set the bias voltage across the Si detector (E = V / Z_thickness)");
+  fVoltageCmd->SetParameterName("Voltage", false);
+  fVoltageCmd->SetDefaultValue(0.);
+  fVoltageCmd->SetUnitCategory("Electric potential");
+  fVoltageCmd->SetDefaultUnit("volt");
+  fVoltageCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 ChargeTransportDetectorMessenger::~ChargeTransportDetectorMessenger() {
   delete fSizeXYZCmd;
+  delete fVoltageCmd;
   delete fDetDir;
 }
 
@@ -32,5 +44,7 @@ void ChargeTransportDetectorMessenger::SetNewValue(G4UIcommand* cmd,
     fDetector->SetDetectorSizeX(size.x());
     fDetector->SetDetectorSizeY(size.y());
     fDetector->SetDetectorSizeZ(size.z());
+  } else if (cmd == fVoltageCmd) {
+    fDetector->SetFieldVoltage(fVoltageCmd->GetNewDoubleValue(val));
   }
 }
