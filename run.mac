@@ -16,7 +16,7 @@
 /chargeTransport/detector/setSizeXYZ 1 1 1 cm
 
 # Change the default number of threads (in multi-threaded mode)
-/run/numberOfThreads 10
+/run/numberOfThreads 20
 /run/initialize
 
 # Raise EM secondary production cut to reduce shower multiplicity
@@ -27,7 +27,7 @@
 /g4cmp/eTrappingMFP 600 um
 
 # Only produce charge carriers (no phonons for speed)
-/g4cmp/produceCharges 0.001 # 1%
+/g4cmp/produceCharges 0.01 # 1%
 /g4cmp/producePhonons 0.0
 /g4cmp/sampleLuke 0.
 
@@ -39,7 +39,7 @@
 /gun/direction 0 0 1
 
 # application parameters
-/chargeTransport/run/setFilename gamma_si_ehpairs_1k
+/chargeTransport/run/setFilename gamma_si_ehpairs_30k
 
 # Print progress every 1000 events
 /run/printProgress 1000
@@ -48,4 +48,4 @@
 /tracking/verbose 0
 
 # Shoot 1000 gammas
-/run/beamOn 1000
+/run/beamOn 30000
